@@ -4,7 +4,7 @@ document.querySelectorAll(".dropzone").forEach(zone => {
     })
     zone.addEventListener("drop", e => {
         e.preventDefault()
-        const id = e.dataTransfer.getData("text/plain")
+        const id = document.querySelector('.task.dragging').dataset.id
         const task = tasks.find(t => t.id === id)
 
         // BUG 3 (intentional): dropping into "inprogress" sometimes fails
