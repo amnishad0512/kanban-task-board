@@ -13,6 +13,8 @@ function save() {
     localStorage.setItem("tasks", JSON.stringify(tasks))
 }
 
+console.log(form)
+
 form.onsubmit = e => {
     e.preventDefault()
     const t = createTask(input.value)
