@@ -1,9 +1,13 @@
 function render() {
     document.querySelectorAll(".dropzone").forEach(z => z.innerHTML = "")
-    tasks.forEach(task => {
+    
+    const priorities = { high: 3, medium: 2, low: 1 }
+    const sortedTasks = [...tasks].sort((a, b) => priorities[b.priority] - priorities[a.priority])
+    
+    sortedTasks.forEach(task => {
         const div = document.createElement("div")
         div.className = "task"
-        div.textContent = task.title
+        div.textContent = `${task.title} (${task.priority})`
         div.draggable = true
         div.dataset.id = task.id
         div.dataset.status = task.status
